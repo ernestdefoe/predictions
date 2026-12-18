@@ -2,12 +2,12 @@
 
 namespace ErnestDefoe\Predictions\Api;
 
+use Closure;
 use ErnestDefoe\Predictions\Award;
 use ErnestDefoe\Predictions\Score;
 use ErnestDefoe\Predictions\Scores;
 use ErnestDefoe\Predictions\Season;
 use ErnestDefoe\Predictions\Settings;
-use Closure;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;

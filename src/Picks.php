@@ -96,6 +96,7 @@ class Picks
 
         foreach ($predictions as $prediction) {
             $stats = Scoring::stats($values[$prediction->id] ?? []);
+
             try {
                 // Under the row's lock, re-read, so a scorer writing "closest" at the same moment isn't overwritten.
                 $this->lock->run('prediction.'.$prediction->id, function () use ($prediction, $stats) {

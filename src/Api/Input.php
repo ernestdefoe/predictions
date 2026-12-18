@@ -31,7 +31,6 @@ final class Input
         return $text === '' ? null : $text;
     }
 
-
     /** @return list<string> */
     public static function options(mixed $value): array
     {
@@ -71,7 +70,6 @@ final class Input
 
         return $unit === '' ? null : $unit;
     }
-
 
     public static function number(mixed $value): ?float
     {

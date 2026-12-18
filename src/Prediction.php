@@ -47,7 +47,6 @@ class Prediction extends AbstractModel
     public const NUMBER = 'number';
     public const TYPES = [self::CHOICE, self::YESNO, self::NUMBER];
 
-
     protected $table = 'predictions';
 
     /**
