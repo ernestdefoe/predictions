@@ -11,9 +11,9 @@ import type Mithril from 'mithril';
 import type Discussion from 'flarum/common/models/Discussion';
 import type Post from 'flarum/common/models/Post';
 import type User from 'flarum/common/models/User';
-import type ComposerBody from 'flarum/forum/components/ComposerBody';
 import type UserCard from 'flarum/forum/components/UserCard';
 import scan from './embed';
+import addComposerChip from './kit/composerChip';
 import { openForm, percent, predictionUrl, t } from './api';
 
 export { default as extend } from './extend';
@@ -36,28 +36,6 @@ function attach(host: HTMLElement, discussion: Discussion | false | undefined, e
   if (host.dataset.ids === key) return;
   host.dataset.ids = key;
   if (ids.length || key !== '') import('./components').then(({ mountCards }) => mountCards(host, ids, 'discussion'));
-}
-
-/** The composer the button is in: add the link on its own line, where it becomes the card. */
-function composerButton(this: ComposerBody, items: ItemList<Mithril.Children>, priority: number) {
-  if (!app.forum.attribute('predictionsCanCreate')) return;
-  const composer = this.composer;
-  items.add(
-    'prediction',
-    <Button
-      className="PredictionComposerButton Button Button--ua-reset"
-      onclick={() =>
-        openForm({
-          onsave: (p) => composer.editor?.insertAtCursor((composer.fields.content() ? '\n\n' : '') + predictionUrl(p.id) + '\n\n', false),
-        })
-      }
-    >
-      <span className="PredictionComposerButton-label">
-        <Icon name="fas fa-wand-magic-sparkles" /> {t('composer.add')}
-      </span>
-    </Button>,
-    priority
-  );
 }
 
 app.initializers.add('ernestdefoe/predictions', () => {
@@ -121,12 +99,20 @@ app.initializers.add('ernestdefoe/predictions', () => {
     );
   });
 
-  // In the composer header, after the title (phones lift the first item into the top bar).
-  extend('flarum/forum/components/DiscussionComposer', 'headerItems', function (this: ComposerBody, items: ItemList<Mithril.Children>) {
-    composerButton.call(this, items, 1);
-  });
-  extend('flarum/forum/components/ReplyComposer', 'headerItems', function (this: ComposerBody, items: ItemList<Mithril.Children>) {
-    composerButton.call(this, items, -5);
+  // The composer chip ("Add prediction"): the UI kit orders it after a reply's title (phones lift the first
+  // header item into the top bar) and lines it up with FoF Polls' pill. The link goes on its own line, where
+  // it becomes the card.
+  addComposerChip({
+    key: 'prediction',
+    icon: 'fas fa-wand-magic-sparkles',
+    label: () => t('composer.add'),
+    visible: () => !!app.forum.attribute('predictionsCanCreate'),
+    onclick: (body) => {
+      const composer = body.composer;
+      openForm({
+        onsave: (p) => composer.editor?.insertAtCursor((composer.fields.content() ? '\n\n' : '') + predictionUrl(p.id) + '\n\n', false),
+      });
+    },
   });
 
   // The profile's record: "18 of 25 called (72%) · Oracle ×2".

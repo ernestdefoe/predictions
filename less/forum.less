@@ -1,3 +1,13 @@
+// The UI kit (see the template README, "UI kit"): the composer "Add prediction" chip.
+#edkit-Predictions {
+  @import "kit/base";
+  @import "kit/chip";
+}
+
+& {
+  #edkit-Predictions > .chip(Predictions);
+}
+
 // Predictions. Every colour comes from Flarum's CSS properties, so the card
 // follows light, dark, the coloured header and themes. The two colours a
 // theme can't lend us (right and wrong) are set here for light and dark.
@@ -552,37 +562,6 @@
   ul,
   ol {
     padding-left: 0;
-  }
-}
-
-// ----------------------------------------------------------- the composer
-
-// Core gives every header item margin-right: -4px; the first 4px only pay that back.
-// A reply's title stays first (phones lift it into the top bar), so there we sit after it.
-.ComposerBody-header > li .PredictionComposerButton {
-  margin-right: 15px;
-  vertical-align: middle;
-}
-.ReplyComposer .ComposerBody-header > li .PredictionComposerButton {
-  margin-left: 19px;
-}
-
-.PredictionComposerButton-label {
-  display: inline-block;
-  padding: 0.1em 0.5em;
-  border: 1px dotted var(--muted-color);
-  border-radius: var(--border-radius);
-  background: transparent;
-  color: var(--muted-color);
-  font-size: 85%;
-  font-weight: 600;
-  white-space: nowrap;
-
-  .PredictionComposerButton:hover &,
-  .PredictionComposerButton:focus-visible & {
-    border-style: solid;
-    border-color: var(--primary-color);
-    color: var(--control-color);
   }
 }
 
