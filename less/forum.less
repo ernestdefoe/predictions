@@ -42,7 +42,7 @@
   border-radius: calc(var(--border-radius) * 2);
   background: var(--body-bg);
   color: var(--text-color);
-  text-align: left;
+  text-align: start;
   min-width: 0;
   box-shadow: 0 1px 2px var(--shadow-color);
 
@@ -52,7 +52,7 @@
 }
 
 .PredictionCard-head {
-  padding-right: 36px;
+  padding-inline-end: 36px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -68,7 +68,7 @@
   letter-spacing: 0.04em;
   .icon {
     color: var(--primary-color);
-    margin-right: 2px;
+    margin-inline-end: 2px;
   }
 }
 
@@ -123,7 +123,7 @@
 .PredictionCard-controls {
   position: absolute;
   top: 10px;
-  right: 10px;
+  inset-inline-end: 10px;
   .Dropdown-toggle {
     color: var(--muted-color);
   }
@@ -193,7 +193,7 @@
   color: var(--text-color);
   font: inherit;
   font-weight: 600;
-  text-align: left;
+  text-align: start;
   cursor: default;
   transition:
     border-color 0.15s,
@@ -249,7 +249,8 @@
 
 .PredictionOption-bar {
   position: absolute;
-  inset: 0 auto 0 0;
+  inset-block: 0;
+  inset-inline: 0 auto;
   background: var(--control-bg);
   transition: width 0.4s ease;
   z-index: 0;
@@ -270,7 +271,7 @@
   overflow-wrap: anywhere;
   .icon {
     color: var(--primary-color);
-    margin-right: 6px;
+    margin-inline-end: 6px;
   }
 }
 
@@ -281,7 +282,7 @@
 }
 
 .PredictionOption-count {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   font-size: 12px;
   font-weight: 400;
   color: var(--muted-color);
@@ -319,7 +320,7 @@
 
 .PredictionNumber-unit {
   position: absolute;
-  right: 12px;
+  inset-inline-end: 12px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--muted-color);
@@ -343,6 +344,8 @@
 
 .PredictionHistogram {
   margin: 12px 0 0;
+  // A number line: low to high reads left to right in every language, and the marks are placed by physical x.
+  direction: ltr;
 }
 
 .PredictionHistogram-bars {
@@ -413,7 +416,7 @@
 
 .PredictionClosest-value,
 .PredictionWho-value {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--text-color);
   font-variant-numeric: tabular-nums;
 }
@@ -441,7 +444,7 @@
     background: var(--prediction-hit-bg);
     color: var(--prediction-hit);
     .icon {
-      margin-right: 4px;
+      margin-inline-end: 4px;
     }
   }
   &--miss,
@@ -488,7 +491,7 @@
     min-width: 0;
   }
   .icon {
-    margin-right: 3px;
+    margin-inline-end: 3px;
   }
 }
 
@@ -502,7 +505,7 @@
 }
 
 .PredictionCard .PredictionCard-withdraw {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 0;
   color: var(--muted-color);
   font-size: 13px;
@@ -561,7 +564,7 @@
   }
   ul,
   ol {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -619,7 +622,7 @@
 }
 
 .PredictionsPage-meRank {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 18px;
   color: var(--heading-color);
 }
@@ -710,7 +713,7 @@
   }
   ul {
     margin: 8px 0 0;
-    padding-left: 18px;
+    padding-inline-start: 18px;
   }
 }
 
@@ -763,7 +766,7 @@
   white-space: nowrap;
 
   .icon {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
   .is-top-1 & {
     color: #d4a017;
@@ -830,7 +833,7 @@
 }
 
 .PredictionBoard-points {
-  text-align: right;
+  text-align: end;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   strong {
@@ -1088,7 +1091,7 @@
 }
 
 .UserCard-oracle {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 6px;
   border-radius: 999px;
   background: #6d28d9;
@@ -1136,7 +1139,12 @@
     gap: 8px;
   }
   .PredictionModal-typeHelp {
-    margin-left: auto;
-    text-align: right;
+    margin-inline-start: auto;
+    text-align: end;
   }
+}
+
+// Back and next arrows follow the reading direction on right-to-left forums.
+:dir(rtl) .PredictionPage-back .fa-arrow-left {
+  transform: scaleX(-1);
 }
